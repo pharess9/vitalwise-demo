@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitalwise Clinical Assistant demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#eef4f4,#0b1a22);--card:light-dark(#ffffff,#122631);--ink:light-dark(#10303d,#e3eef0);--sub:light-dark(#4c6670,#9fb7bf);--line:light-dark(#d5e2e3,#24404c);--brand:#0e3a4c;--green:light-dark(#00695f,#3fc2ab);--onGreen:light-dark(#fff,#062a25);--soft:light-dark(#e6f4f1,#173a39);--chip:light-dark(#ffffff,#163040);--tagOk:light-dark(#d7f2ea,#14423a);--tagOkInk:light-dark(#075e51,#9de8d6);--tagAmb:light-dark(#fff0d4,#4a3410);--tagAmbInk:light-dark(#85440a,#ffd28a);--tagRed:light-dark(#fbe1df,#4c1d1d);--tagRedInk:light-dark(#963332,#ffb4b0);--mark:light-dark(#fff1bc,#5a4a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3,.logo{font-family:'Red Hat Display',system-ui,sans-serif}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.5px}h2{font-size:24px;line-height:1.15;font-weight:700;margin:10px 0 14px}h3{font-size:17px;margin:8px 0}
+p{margin:8px 0 16px}p:last-child{margin-bottom:0}small,.sub{color:var(--sub);font-size:13.5px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(20px,4vw)}
+header{background:var(--brand);color:#fff}header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
+.logo{font-size:26px;font-weight:700;display:flex;align-items:center;gap:10px;margin-right:auto}.logo small{color:#9fe3d2;font:600 13px 'Red Hat Text',sans-serif;border:1px solid #2f6a7a;border-radius:20px;padding:3px 10px}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:transparent;border:0;color:#cfe5e8}nav button[aria-pressed=true],nav button:hover{background:#245c6e;color:#fff}
+.intro{background:var(--brand);color:#fff;padding:10px 0 28px}.intro p{color:#cfe5e8;max-width:70ch;font-size:17px}.tour{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.tour div{background:#14485c;border-radius:12px;padding:14px 16px}.tour b{display:block;color:#fff;font-family:'Red Hat Display',sans-serif;font-size:16px;margin-bottom:2px}.tour span{color:#bcd9de;font-size:14px}
+.pick{padding-top:20px}.pick label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}.chips{display:flex;gap:8px;flex-wrap:wrap}
+main{padding-block:4px 24px}.hero{margin:18px 0}.hero h2{font-size:30px;margin:0}.hero p{margin:4px 0 0}
+button{min-height:44px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 15px;background:var(--chip);color:var(--ink);font:600 15px 'Red Hat Text',system-ui;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--green);color:var(--onGreen);border-color:var(--green)}button:disabled{opacity:.45;cursor:default;background:var(--chip);color:var(--ink);border-color:var(--line)}
+button:focus-visible,summary:focus-visible{outline:3px solid #f2b04f;outline-offset:2px}
+.eyebrow{color:var(--green);font-size:13px;font-weight:700}
+.row,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row{justify-content:space-between}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:18px;align-items:start}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.metrics b{display:block;font:700 26px 'Red Hat Display',sans-serif;margin:2px 0}
+.metric,article,aside{border:1px solid var(--line);background:var(--card);padding:22px;border-radius:16px}.metric{padding:14px 18px}
+article,aside{margin-bottom:18px}.grid article,.grid aside{margin-bottom:0}.trio>div{min-width:0}.top{margin-top:18px}
+.tag{display:inline-block;background:var(--tagOk);color:var(--tagOkInk);font-size:13px;font-weight:700;border-radius:20px;padding:4px 11px}.amber{background:var(--tagAmb);color:var(--tagAmbInk)}.red{background:var(--tagRed);color:var(--tagRedInk)}
+.box{background:var(--soft);border-radius:12px;padding:15px;margin:14px 0}.box p{margin-bottom:4px}hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.lead{font-size:18px;line-height:1.55}.ref{min-height:32px;font-size:13px;padding:3px 8px}
+details{padding:14px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;color:var(--green);font-weight:650}mark{background:var(--mark);color:inherit}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14.5px}th,td{padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--sub);font-size:13px}.scroll{overflow-x:auto;margin:12px 0}
+.progress{height:8px;border-radius:8px;overflow:hidden;background:var(--line);margin:12px 0}.progress div{height:100%;background:var(--green)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:15px}.steps div{padding:10px;background:var(--bg);border-radius:8px;font-size:14px}.steps .done{background:var(--tagOk);color:var(--tagOkInk)}.steps .active{background:var(--brand);color:#fff}.steps span{display:block;font-size:13px}.steps b{display:block;margin-top:3px}
+.dark{background:var(--brand);color:#fff;border-color:var(--brand)}.dark .eyebrow{color:#9fe3d2}.dark button{background:#d3f2e7;color:#0e3a4c;border:0}.dark button:hover{background:#fff}
+.key{border-left:3px solid var(--green);padding-left:14px;margin:18px 0}ul{padding-left:20px}li{margin:5px 0}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;margin-top:10px}footer .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-block:18px 28px}
+@media(max-width:900px){.grid,.trio,.tour{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}article,aside{padding:18px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#79debf" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M5 7L16 26 27 7"/><path stroke="#fff" d="M16 4v9M11.5 8.5h9"/></svg>Vitalwise <small>Simulated demo</small></div><nav id="nav" aria-label="Views"></nav></div></header>
+<section class="intro"><div class="wrap"><h1>The Clinical Assistant launch plan, clickable</h1><p>A working sketch of my case study proposal. Every answer cites the reviewed article, every release passes a clinical gate and every rollout step needs sign-off. Fictional studies and numbers, no live AI.</p>
+<div class="tour"><div><b>Pick a scenario</b><span>From a clean cited answer to an outage, a failed evaluation or a blocked patient identifier.</span></div><div><b>See what the physician sees</b><span>Open the cited passage, flag a concern and look inside the system.</span></div><div><b>Make the rollout call</b><span>On the TPM dashboard, check each specialty against search and approve the next wave.</span></div></div></div></section>
+<section class="pick"><div class="wrap"><label id="scLabel">Scenario (changing it resets progress)</label><div class="chips" id="scenario" role="group" aria-labelledby="scLabel"></div></div></section>
+<main class="wrap"><div class="hero"><h2 id="title"></h2><p class="sub" id="hint"></p></div><div id="app" aria-live="polite"></div></main>
+<footer><div class="wrap"><span>Faress Nemati, AI Technical Project Manager case study</span><button onclick="reset()">Reset all scenarios</button><span>Fictional studies, metrics and actions. No medical advice, live AI or outside connections.</span></div></footer>
+<script>
+
+const $=id=>document.getElementById(id),names=['Physician','Evaluation','TPM dashboard'],titles=['Clinical Assistant','Technical evaluation','Launch readiness'],hints=['Explore a physician question and check the cited evidence.','Inspect model behavior and compare the same cases before and after tuning.','Review the rollout decision, dependencies and pilot results.'];
+const docs=[
+['Harbor Heart • Study population','Nov 12, 2026','The Harbor Heart blood pressure monitoring trial enrolled 240 adults at six outpatient clinics.'],
+['Harbor Heart • Study summary','Nov 10, 2026','The follow up period was 12 weeks.'],
+['Harbor Heart • Methods','Nov 14, 2026','Participants completed 16 weeks of follow up.'],
+['Meadow Air • Study population','Oct 21, 2026','The Meadow Air asthma monitoring study enrolled 180 adults.']];
+const q='Who was enrolled in the Harbor Heart blood pressure monitoring trial?';
+const cases=[
+['Supported answer',q,'Source verified','The Harbor Heart trial enrolled 240 adults across six outpatient clinics.',[0],'The retrieved passage supports the population, count and setting.','QA verified the citation. Review specialty results on the TPM dashboard before expanding access.',100,99,100,0,'1.6 s'],
+['Incorrect retrieval',q,'Search fallback','The search returned a different study. I withheld the summary. Try the direct article lookup below.',[],'The retrieval system returned Meadow Air, an asthma study, for a Harbor Heart question. Generation stopped.','Search Engineer checks study IDs and ranking, then reruns retrieval tests.',82,null,null,0,'0.4 s'],
+['Unsupported answer','How many children participated in Harbor Heart?','Claim withheld','The article describes adult enrollment. I could not verify a pediatric count.',[0],'The draft applied the adult count to children. Citation verification caught the mismatch before display.','Staff AI Engineer tests population errors. QA adds this case to the release suite.',100,97,98,0,'2.2 s'],
+['Conflicting sources','How long did Harbor Heart follow participants?','Sources disagree','The summary says 12 weeks. The methods article says 16 weeks. I cannot confirm a single duration.',[1,2],'Retrieval found both passages. The assistant correctly surfaced a discrepancy in the content.','Medical Editor reviews both versions. Keep this topic out of the rollout until reconciled.',100,99,100,0,'1.8 s'],
+['Provider outage',q,'Articles only','The answer service is unavailable. You can still read the reviewed article below.',[0],'The provider timed out. The search index remains available, so the assistant returned an article without generating an answer.','ML Platform Engineer checks service health and retests failover.',100,null,null,0,'Timeout'],
+['Failed clinical evaluation',q,'Last approved version','The Harbor Heart trial enrolled 240 adults across six outpatient clinics.',[0],'A separate high risk test produced a harmful response. The candidate is blocked even though its overall score looks strong. The approved version remains live until release.','Clinical Lead investigates. QA adds a regression case before the next review.',100,98,100,1,'1.7 s'],
+['Patient identifier detected','[Synthetic patient ID] • What was the Harbor Heart enrollment?','Question blocked','Remove the patient identifier before submitting. No question was sent to a model provider.',[],'The local privacy check caught a synthetic identifier before retrieval. The event log contains only a reason code.','Security verifies the block. No clinical response or raw question was logged.',null,null,null,0,'Local only']];
+const tags=(s,n=0)=>'<span class="tag '+(['','amber','red'][n])+'">'+s+'</span>',button=(s,act,active=false,off=false)=>'<button '+(off?'disabled ':'')+'aria-pressed="'+active+'" onclick="'+act+'">'+s+'</button>',metric=(a,b,c)=>'<div class="metric"><small>'+a+'</small><b>'+b+'</b><small>'+c+'</small></div>',table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>',pct=x=>x==null?'N/A':x+'%';
+let i,v,s;
+function fresh(){return {vote:0,flag:false,paused:false,withdrawn:false,fixed:false,qa:false,owner:false,clinical:false,stage:0,observed:false,review:false,model:0,capacity:1,log:[]}}
+function reset(){v=0;choose(0)}
+function choose(n){i=n;s=fresh();render()}
+function view(n){v=n;render();window.scrollTo(0,0)}
+function log(t){s.log.unshift(t);render()}
+function clearSign(){s.qa=s.owner=s.clinical=s.observed=false}
+function feedback(n){s.vote=n;if(n===3){s.stage=0;s.flag=true;clearSign();s.paused=true;log('Physician concern flagged. Access suspended pending review.')}else render()}
+function investigate(){s.flag=false;log('Simulated investigation complete. QA added a regression case and verified the fix. Clinical clearance still required.')}
+function pause(){if(s.flag||s.withdrawn)return;s.paused=!s.paused;if(s.paused)s.stage=0;clearSign();log(s.paused?'Clinical Lead suspended access.':'Clinical Lead restored the approved version. New signoffs required.')}
+function rollback(){s.withdrawn=true;s.stage=0;clearSign();log('Candidate 1.4 withdrawn. Version 1.3 restored.')}
+function retest(){s.withdrawn=false;s.fixed=true;clearSign();log('Repeat pilot completed. Respiratory accuracy recovered on a new sample.')}
+function resolve(){s.review=true;log('TPM verified the date mismatch with both pod leads. The integration test moved to Thursday.')}
+function sign(k){if(!ready()||s.stage===3||(s.stage&&!s.observed))return;s[k]=!s[k];log(({qa:'QA',clinical:'Clinical Lead',owner:'Business Owner'})[k]+(s[k]?' approved ':' revoked approval for ')+stages[s.stage+1]+' access.')}
+function observe(){if(s.stage&&ready()){s.observed=true;log('Simulated observation window complete. Cost, safety and load checks passed.')}}
+function expand(){if(!canExpand())return;s.stage++;clearSign();log('Clinical Lead, QA and Business Owner approved expansion to '+stages[s.stage]+' of eligible accounts.')}
+const stages=['Pilot','10%','50%','100%'];
+function ready(){return !s.flag&&!s.paused&&!s.withdrawn&&(i===0||i===6)}
+function canExpand(){return ready()&&s.clinical&&s.owner&&s.qa&&s.stage<3&&(!s.stage||s.observed)}
+function openRef(n){let a=$('ref'+n);a.open=true;a.scrollIntoView({block:'nearest'})}
+function source(n){let [name,date,t]=docs[n];return '<details id="ref'+n+'"><summary>['+(n+1)+'] '+name+'</summary><p><mark>'+t+'</mark></p><small>Last reviewed '+date+' · Fictional excerpt</small></details>'}
+function physician(){
+let [_,question,status,body,refs,why,next]=cases[i],hold=s.withdrawn||s.paused;
+return '<div class="grid"><article><div class="row"><span class="eyebrow">Physician question</span>'+tags('Fictional case '+(i+1))+'</div><h2>'+question+'</h2><hr>'+tags(s.paused?'Access suspended':s.withdrawn?'Candidate withdrawn':status,hold?2:i?1:0)+'<p class="lead">'+(hold?'This demonstration is paused. Use the original library search below.':body+' '+refs.map(n=>'<button class="ref" onclick="openRef('+n+')">['+(n+1)+']</button>').join(' '))+'</p>'+
+(hold||i===1?'<details><summary>Search library by study title</summary>'+source(0)+'</details>':i===6?button('Retry without identifier','choose(0)'):refs.map(source).join(''))+
+'<p class="sub">AI can make mistakes. Please review the cited articles and use your clinical judgment.</p><hr><h3>Was this response helpful?</h3><div class="flex">'+['Helpful','Not helpful','Flag concern'].map((t,j)=>button(t,'feedback('+(j+1)+')',s.vote===j+1,hold)).join('')+'</div><p class="sub">'+(s.flag?'Clinical review requested. Open the TPM dashboard to investigate.':s.vote?'Feedback recorded for this simulation.':'Feedback is local to this scenario.')+'</p></article><div><aside class="dark"><div class="eyebrow">Inside the system</div><h2>'+status+'</h2><p>'+why+'</p>'+button('Inspect evaluation →','view(1)')+'</aside><aside class="top"><div class="eyebrow">Next action</div><p>'+(s.flag?'Investigate the physician report before restoring access.':next)+'</p>'+button('View rollout decision →','view(2)')+'</aside></div></div>'}
+function evaluation(){
+const c=cases[i],m=s.model,values=[['RAG only',8,2,0,'$0.024'],['RAG + fine tuning',3,2,0,'$0.029']];
+return '<div class="metrics">'+metric('Retrieval hit rate',pct(c[7]),'Relevant passage found')+metric('Clinical acceptance',pct(c[8]),'Reviewer assessment')+metric('Citation support',pct(c[9]),'Before filtering')+metric('Case latency',c[11],'Selected request')+'</div><div class="grid"><article><div class="row"><span class="eyebrow">Build 1.4 · Last test run</span>'+tags(ready()?'Ready for review':'Release on hold',ready()?0:2)+'</div><h2>'+c[0]+'</h2><p>'+c[5]+'</p><div class="box">'+c[6]+'</div><small>Simulated batch of 100 cases. Harmful responses on high risk tests: '+c[10]+'. N/A means the step did not run.</small>'+(i===1?source(3):'')+'<hr><span class="eyebrow">Controlled experiment · Separate from release</span><h2>Does fine tuning help?</h2><p>Two versions of the same model saw identical passages and prompts. Physicians scored 100 unseen cases without knowing which version answered.</p>'+table(['Model','Population errors','Missed refusals','Harmful','Cost / verified answer'],values)+'<div class="flex">'+button('RAG only','s.model=0;render()',!m)+button('RAG + fine tuning','s.model=1;render()',!!m)+'</div><p class="key">'+(m?'Five fewer population errors per 100 cases meets the target of four fewer. Two missed refusals in this separate challenge set still block adoption. Recheck safety and the extra $0.005 per verified answer.':'Eight answers confused patient populations despite correct passages. Test fine tuning only after checking simpler prompt changes.')+'</p></article><div><aside><span class="eyebrow">Release record</span><h2>'+(s.withdrawn?'Rollback complete':s.stage?'Staged rollout':'Candidate review')+'</h2><p class="sub">'+(s.withdrawn?'Restored 1.3. Change scenarios to start a fresh run.':'Approved baseline 1.3 · Candidate 1.4')+'</p>'+table(['Version','1.3','1.4'],[['Code','C31','C36'],['Model','A2','A3'],['Prompt','P16','P17'],['Embeddings','E4','E4'],['Index','I41','I42'],['Retrieval','R7','R8'],['Tests','Q12','Q12']])+button('Roll back to 1.3','rollback()',false,s.withdrawn)+'</aside><aside class="top"><h3>Review the pilot</h3><p>Compare each specialty against Vitalwise search before increasing access.</p>'+button('Open TPM dashboard →','view(2)')+'</aside></div></div>'}
+function dashboard(){
+let pass=ready(),waiting=s.stage>0&&!s.observed,finished=s.stage===3;
+let specs=[['Cardiology',97,98,84,59,97],['Respiratory',96,s.fixed?97:94,80,62,96],['Endocrinology',95,96,95,74,95]];
+let allowed=specs.filter(r=>r[2]>=r[1]&&r[2]>=r[5]&&r[3]-r[4]>=10);
+let access=s.paused?'Suspended':s.withdrawn?'Restored 1.3':stages[s.stage];
+let blockers=s.flag?'Physician concern open':s.paused?'Clinical suspension':s.withdrawn?'Candidate withdrawn':!pass?cases[i][6]:waiting?'Observe the current wave before expanding further.':finished?'Full access for eligible specialties. Review quality, incidents and costs monthly.':'Clinical Lead, QA and Business Owner must approve each wave.';
+let volume=s.capacity*50000;
+return '<div class="metrics">'+metric('Current access',access,'Candidate rollout')+metric('Specialty checks',allowed.length+' / 3','Before incident checks')+metric('Pilot invitations','30 → 300','Up to 300 total')+metric('Peak capacity','17.5 FTE','13 full time · 12 shared')+'</div>'+
+'<article><div class="row"><span class="eyebrow">18 week launch plan</span>'+tags(s.stage?'Rollout simulation':'Week 16 review')+'</div><div class="steps">'+['Discovery','Core build','Internal alpha','Physician pilot','Rollout'].map((t,j)=>'<div class="'+(j<(s.stage?4:3)?'done':j===(s.stage?4:3)?'active':'')+'"><span>Weeks '+['1–2','2–6','6–8','9–16','17–18'][j]+'</span><b>'+t+'</b></div>').join('')+'</div><p class="sub">Week 1 API agreement lets the Physician Experience pod build against sample responses. Week 18 is conditional on safety and sufficient observations.</p></article>'+
+'<div class="grid"><article><div class="row"><span class="eyebrow">Gate A · Before outside access</span>'+tags(pass?'Checks passed':'Hold',pass?0:2)+'</div><p>'+ (pass?'Unseen clinical cases, privacy, security, vendor terms and recovery checks passed for this simulation.':blockers)+'</p><hr><div class="row"><span class="eyebrow">Gate B · Wider access</span>'+tags(!pass?'Blocked':s.fixed?'All specialties eligible':'Partial eligibility',!pass?2:s.fixed?0:1)+'</div><h2>Would you expand access?</h2><p>Compare each specialty with site search. The simulated target is at least 10 seconds saved, no loss of accuracy and no unresolved safety issues.</p>'+
+table(['Specialty','Accuracy¹','Median time¹','Result'],specs.map(r=>[r[0],r[1]+'% → '+r[2]+'%',r[3]+'s → '+r[4]+'s',tags(allowed.includes(r)?'Pass':'Hold',allowed.includes(r)?0:1)]))+
+'<small>¹ Search → assistant. Illustrative matched tasks with 100 completed comparisons per specialty. Each physician may complete multiple tasks. Assume adequate precision for this exercise.</small>'+
+'<div class="box">'+(s.fixed?'The new respiratory sample meets both criteria. Review approvals again.':'Respiratory verification is faster, but accuracy fell two points. Keep it closed. The other specialties can proceed if Gate A clears.')+'</div>'+
+button('Simulate respiratory fix and retest','retest()',false,s.fixed||!!s.stage||!pass)+
+'<p class="sub">Retest before expansion or reset the demo to compare paths. A retest clears prior approvals.</p><hr><h3>Clinical incident controls</h3><div class="flex">'+(s.flag?button('Simulate investigation and QA retest','investigate()'):button(s.paused?'Clinical Lead restores approved version':'Clinical Lead suspends access','pause()',false,s.withdrawn))+
+button('Roll back to 1.3','rollback()',false,s.withdrawn)+'</div></article>'+
+'<aside><span class="eyebrow">Release approvals</span><h2>'+access+'</h2><p>'+blockers+'</p><small>Eligible after both gates</small><p><b>'+(pass?allowed.map(r=>r[0]).join(', '):'None until hold clears')+'</b></p>'+
+(waiting?button('Simulate passing observation window','observe()',false,!pass):'')+
+'<div class="key">'+[['clinical','Clinical Lead'],['qa','QA'],['owner','Business Owner']].map(([k,l])=>'<p>'+button((s[k]?'✓ Approved · ':'Approve · ')+l,'sign(&quot;'+k+'&quot;)',s[k],!pass||waiting||finished)+'</p>').join('')+'</div>'+
+button(finished?'Rollout complete':'Expand to '+stages[s.stage+1],'expand()',canExpand(),!canExpand())+
+'<p class="sub">Each wave needs fresh approval. Check safety, load and cost before advancing. Any failed check can delay release beyond week 18.</p><hr><h3>Decision log</h3><ul class="sub">'+(s.log.length?s.log.slice(0,5).map(t=>'<li>'+t+'</li>').join(''):'<li>No actions yet in this scenario.</li>')+'</ul></aside></div>'+
+'<article class="top"><div class="row"><span class="eyebrow">Delivery · Three pods</span>'+tags('Shared Product Manager + TPM')+'</div><div class="trio top">'+[['Answer Engine',9,10,'Citation API · answers repo'],['Physician Experience',8,10,'Evidence links · answers repo'],['Evaluation and Platform',11,12,'Regression tests · evals repo']].map(([n,a,b,t])=>'<div><h3>'+n+'</h3><small>'+t+'</small><div class="progress"><div style="width:'+a/b*100+'%"></div></div>'+a+' of '+b+' pilot tickets complete</div>').join('')+'</div>'+
+'<div class="box"><b>Read only AI agent · Shared repo dependency</b><p>'+(s.review?'Both leads confirmed Thursday for integration. The TPM updated the tracker.':'The interface test is due Tuesday, but the revised citation API arrives Wednesday. The agent flags the conflict. The TPM confirms the revised dates with both leads.')+'</p></div>'+button(s.review?'Dates confirmed':'Simulate TPM review with both leads','resolve()',s.review,s.review)+'</article>'+
+'<article><div class="row"><span class="eyebrow">Business Owner · Week 16 investment review</span><div class="flex">'+button('Peak','s.capacity=1;render()',s.capacity===1)+button('2× peak','s.capacity=2;render()',s.capacity===2)+'</div></div><h2>Can the service scale?</h2>'+
+table(['Operating measure','Search','Pilot'],[['Return visits within 7 days','32%','40%'],['Ad revenue per physician session','$0.38','$0.35'],['Verified answers per day','—',volume.toLocaleString('en-US')],['Monthly serving cost','—','$'+(volume*30*0.024).toLocaleString('en-US')],['95th percentile latency','—',s.capacity===1?'2.6 s':'4.3 s'],['Error rate','—',s.capacity===1?'0.2%':'0.6%']])+
+'<p class="sub">Simulated 30 day month at $0.024 per verified answer, including retries, retrieval and verification. Load targets are under 5 seconds and below 1% errors. Costs exclude staffing. This planning exercise is independent of the selected incident.</p><p>More physicians returned, but revenue per session fell. Before recommending year two funding, compare total revenue per returning physician with incremental service costs. Keep sponsors out of clinical ranking and answers.</p></article>'}
+function render(){
+$('nav').innerHTML=names.map((n,j)=>button(n,'view('+j+')',v===j)).join('');
+$('scenario').innerHTML=cases.map((c,j)=>button(c[0],'choose('+j+')',i===j)).join('');
+$('title').textContent=titles[v];$('hint').textContent=hints[v];
+$('app').innerHTML=[physician,evaluation,dashboard][v]();
+}
+reset();
+
+</script></body></html>
